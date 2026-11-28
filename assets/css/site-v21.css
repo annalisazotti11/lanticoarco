@@ -34,7 +34,7 @@
 /* The oven starts immediately below the navigation. No location badge, no empty band. */
 .site-v19 #fuoco.hero-v8 .scene { padding-top:clamp(30px,6vh,72px); align-items:center; }
 .site-v19 #fuoco.hero-v8 .fire {
-  translate:none; inset:0 -1% -1.5% 21.5%; mask-image:none; -webkit-mask-image:none;
+  translate:none; inset:0 -1% -5.5% 21.5%; mask-image:none; -webkit-mask-image:none;
   background-position:65% 52%; will-change:auto;
 }
 .site-v19 #fuoco.hero-v8 .shade {
