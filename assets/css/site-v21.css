@@ -34,7 +34,7 @@
 /* The oven starts immediately below the navigation. No location badge, no empty band. */
 .site-v19 #fuoco.hero-v8 .scene { padding-top:clamp(30px,6vh,72px); align-items:center; }
 .site-v19 #fuoco.hero-v8 .fire {
-  translate:none; inset:0 0 0 20%; mask-image:none; -webkit-mask-image:none;
+  translate:none; inset:0 -1% -1.5% 21.5%; mask-image:none; -webkit-mask-image:none;
   background-position:65% 52%; will-change:auto;
 }
 .site-v19 #fuoco.hero-v8 .shade {
@@ -128,7 +128,7 @@
     min-height:calc(100svh - var(--h)); height:auto; align-items:flex-end;
     padding:clamp(185px,32svh,340px) var(--gutter) clamp(25px,4vh,42px);
   }
-  .site-v19 #fuoco.hero-v8 .fire { inset:0 -2% 28%; background-position:53% 45%; }
+  .site-v19 #fuoco.hero-v8 .fire { inset:0 -3% 27% -1%; background-position:53% 45%; }
   .site-v19 #fuoco.hero-v8 .shade {
     background:linear-gradient(0deg,#140d09 0%,#140d09 26%,#140d09f2 37%,#140d0975 57%,#140d0910 77%,#140d0900 100%);
   }
