@@ -350,30 +350,54 @@
     document.querySelectorAll('[data-n="ingredienti"]').forEach(function (el) { if (extras.length) el.textContent = extras.length; });
     anatomy(extras.length);
   }
-  /* La materia prima: foto integra e quattro selezioni esplicite, senza zoom o scorrimento guidato. */
+  /* La materia prima: lo scorrimento naturale seleziona il dettaglio corrispondente sulla foto. */
   function anatomy(nIngr) {
-    var shot = $('anShot'); if (!shot || shot.dataset.ready) return;
+    var shot = $('anShot'), visual = $('anVisual'); if (!shot || !visual || shot.dataset.ready) return;
     shot.dataset.ready = '1';
-    var D = [
-      { x: .43, y: .84, n: 'Impasto', from: 'Murgia · Trapani', t: 'L’impasto', p: 'Le farine che utilizziamo provengono da un piccolo mulino a km 0 della Murgia barese. L’impasto base è preparato con farina biologica tipo 1, acqua microfiltrata, sale integrale dello Stagnone di Trapani (riserva naturale WWF), pochissimo lievito di birra e olio extravergine di oliva biologico della Murgia barese. Le nostre farine sono 100% naturali, non industriali e prive di additivi chimici, come enzimi o miglioratori.', a: 'Scegli tra nove impasti', href: '#impasti' },
-      { x: .2, y: .5, n: 'Pomodoro', from: '100% italiano · Basilico fresco', t: 'Il pomodoro', p: 'Utilizziamo pomodoro 100% italiano, condito con basilico fresco. Su richiesta, è disponibile anche il pomodoro nickel free.' },
-      { x: .44, y: .56, n: 'Mozzarelle e latticini', from: 'Km 0 · Siero-innesto', t: 'Mozzarelle e latticini a km 0', p: 'Utilizziamo latticini e mozzarelle a km 0, prodotti con siero-innesto, secondo la tradizione casearia della Murgia barese.' },
-      { x: .6, y: .3, n: 'Ingredienti', from: 'Bio · Km 0 · Slow Food', t: 'Gli ingredienti', p: (nIngr ? nIngr + ' ingredienti' : 'Tanti ingredienti') + ' da aggiungere come preferisci. Selezioniamo prodotti biologici e specialità del territorio, privilegiando qualità e provenienza locale.', a: 'Crea la tua pizza', href: AA.ROOT + 'menu/#crea' }
-    ];
+    var names = ['Impasto','Pomodoro','Mozzarelle e latticini','Ingredienti'];
+    var steps = Array.from(document.querySelectorAll('#anDet [data-an-step]'));
+    var dots = Array.from(shot.querySelectorAll('[data-an-hot]'));
     var lis = [].slice.call(document.querySelectorAll('#anPicks li'));
-    function go(k) {
-      var p = D[k];
-      if (!p) return;
-      $('anFrom').textContent = p.from; $('anT').textContent = p.t; $('anP').textContent = p.p;
-      var a = $('anA'); a.hidden = !p.a; if (p.a) { a.textContent = p.a; a.href = p.href; }
+    var active = -1, raf = 0, manualUntil = 0, timer = 0;
+    if (nIngr && $('anIngredientCount')) $('anIngredientCount').textContent = nIngr + ' ingredienti';
+    function select(k) {
+      if (!steps[k] || active === k) return;
+      active = k;
+      $('anPhotoLabel').textContent = '0' + (k + 1) + ' · ' + names[k];
       lis.forEach(function (li, i) { li.classList.toggle('on', i === k); li.querySelector('button').setAttribute('aria-pressed', i === k); });
+      dots.forEach(function (dot, i) { dot.setAttribute('aria-pressed', i === k); });
+      steps.forEach(function (step, i) { step.classList.toggle('on', i === k); if(i === k) step.setAttribute('aria-current','step'); else step.removeAttribute('aria-current'); });
+    }
+    function readingOffset() {
+      var nav = $('nav'), chap = $('chap'), top = nav ? nav.getBoundingClientRect().height : 92;
+      if (chap && getComputedStyle(chap).display !== 'none') top += chap.getBoundingClientRect().height;
+      if (innerWidth < 960 && getComputedStyle(visual).position === 'sticky') top = Math.max(top, parseFloat(getComputedStyle(visual).top) || top) + visual.offsetHeight;
+      return Math.min(innerHeight - 60, top + 24);
+    }
+    function update() {
+      raf = 0;
+      if (performance.now() < manualUntil || !steps.length) return;
+      var line = Math.min(innerHeight - 20, readingOffset() + 44), k = 0;
+      steps.forEach(function(step,i){ if(step.getBoundingClientRect().top <= line) k=i; });
+      select(k);
+    }
+    function request() { if (!raf) raf = requestAnimationFrame(update); }
+    function jump(k) {
+      if (!steps[k]) return;
+      select(k); clearTimeout(timer); manualUntil = performance.now() + (reduce ? 0 : 900);
+      var y = window.scrollY + steps[k].getBoundingClientRect().top - readingOffset();
+      window.scrollTo({top:Math.max(0,Math.round(y)),behavior:reduce?'auto':'smooth'});
+      timer = setTimeout(function(){manualUntil=0;request();},reduce?30:920);
     }
     lis.forEach(function (li, i) {
       var button = li.querySelector('button');
-      button.setAttribute('aria-controls', 'anDet');
-      button.addEventListener('click', function () { go(i); });
+      button.setAttribute('aria-controls', 'an-step-' + i);
+      button.addEventListener('click', function () { jump(i); });
     });
-    go(0);
+    dots.forEach(function(dot,i){dot.addEventListener('click',function(){jump(i);});});
+    select(0); request();
+    window.addEventListener('scroll',request,{passive:true});
+    window.addEventListener('resize',request,{passive:true});
   }
 
   /* ================= Dati vivi ================= */
