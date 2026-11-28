@@ -197,8 +197,8 @@
       { name: 'Mortadella e pistacchio', items: ['Mortadella a fette', 'Stracciatella all’uscita', 'Granella di pistacchio'] },
       { name: 'Piccante', items: ['Nduja', 'Salsiccia piccante', 'Cipolla rossa'] },
       { name: 'Funghi e tartufo', items: ['Funghi porcini', 'Crema di tartufo spalmata'] },
-      { name: 'Cetara', items: ['Acciughe di Cetara', 'Pomodorini confit', 'Capperi'] }];
-    if (!d.settings.builder.popular) d.settings.builder.popular = ['Bufala all’uscita', 'Stracciatella all’uscita', 'Funghi freschi champignon', 'Salsiccia di Norcia', 'Prosciutto crudo a dadi', 'Nduja', 'Olive leccine', 'Rape stufate', 'Pomodorini confit', 'Acciughe di Cetara', 'Granella di pistacchio', 'Patate fritte'];
+      { name: 'Cetara', items: ['Acciughe di Cetara', 'Pomodori ciliegini', 'Capperi'] }];
+    if (!d.settings.builder.popular) d.settings.builder.popular = ['Bufala all’uscita', 'Stracciatella all’uscita', 'Funghi freschi champignon', 'Salsiccia di Norcia', 'Prosciutto crudo a dadi', 'Nduja', 'Olive leccine', 'Rape stufate', 'Pomodori ciliegini', 'Acciughe di Cetara', 'Granella di pistacchio', 'Patate fritte'];
   }
 
   /* Il gestionale editoriale conserva la presentazione pubblicata. */

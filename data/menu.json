@@ -1896,7 +1896,7 @@
     {
      "id": "i555",
      "name": "Cetara 2",
-     "desc": "mozzarella siero innesto, capperi, olive taggiasche o leccine, acciughe di Cetara, pomodori confit, origano, basilico",
+     "desc": "mozzarella siero innesto, capperi, olive taggiasche o leccine, acciughe di Cetara, pomodori ciliegini, origano, basilico",
      "price": 13,
      "prices": [],
      "note": "",
@@ -1920,7 +1920,7 @@
     {
      "id": "i557",
      "name": "Deliziosa",
-     "desc": "crema di cavolo rosso, fior di latte, pancetta arrotolata, Pecorino romano, pomodorini confit",
+     "desc": "crema di cavolo rosso, fior di latte, pancetta arrotolata, Pecorino romano, pomodori ciliegini",
      "price": 14,
      "prices": [],
      "note": "",
@@ -2153,7 +2153,7 @@
     {
      "id": "i569",
      "name": "Partenopea",
-     "desc": "pomodoro, mozzarella siero innesto, polpette, stracciatella affumicata, pomodorino confit",
+     "desc": "pomodoro, mozzarella siero innesto, polpette, stracciatella affumicata, pomodori ciliegini",
      "price": 13.5,
      "prices": [],
      "note": "",
@@ -6426,7 +6426,7 @@
     {
      "id": "i518",
      "name": "Entrecote reale",
-     "desc": "entrecote, stracciatella, pesto alla genovese, pomodorini confit",
+     "desc": "entrecote, stracciatella, pesto alla genovese, pomodori ciliegini",
      "price": 18,
      "prices": [],
      "note": "",
@@ -10065,14 +10065,14 @@
     },
     {
      "id": "x189",
-     "name": "Pomodorini confit",
+     "name": "Pomodori ciliegini",
      "desc": "",
      "price": 2.5,
      "prices": [],
      "note": "",
      "tags": [],
      "allergens": [],
-     "image": "img/ingredienti/x189.webp",
+     "image": "img/ingredienti/x137.webp",
      "frozen": false,
      "available": true,
      "featured": false,
@@ -10712,7 +10712,7 @@
      "name": "Cetara",
      "items": [
       "Acciughe di Cetara",
-      "Pomodorini confit",
+      "Pomodori ciliegini",
       "Capperi"
      ]
     }
@@ -10726,7 +10726,7 @@
     "Nduja",
     "Olive leccine",
     "Rape stufate",
-    "Pomodorini confit",
+    "Pomodori ciliegini",
     "Acciughe di Cetara",
     "Granella di pistacchio",
     "Patate fritte"

@@ -533,9 +533,9 @@
     { name: 'Mortadella e pistacchio', items: ['Mortadella a fette', 'Stracciatella all’uscita', 'Granella di pistacchio'] },
     { name: 'Piccante', items: ['Nduja', 'Salsiccia piccante', 'Cipolla rossa'] },
     { name: 'Funghi e tartufo', items: ['Funghi porcini', 'Crema di tartufo spalmata'] },
-    { name: 'Cetara', items: ['Acciughe di Cetara', 'Pomodorini confit', 'Capperi'] }
+    { name: 'Cetara', items: ['Acciughe di Cetara', 'Pomodori ciliegini', 'Capperi'] }
   ];
-  var DEF_POPULAR = ['Bufala all’uscita', 'Stracciatella all’uscita', 'Funghi freschi champignon', 'Salsiccia di Norcia', 'Prosciutto crudo a dadi', 'Nduja', 'Olive leccine', 'Rape stufate', 'Pomodorini confit', 'Acciughe di Cetara', 'Granella di pistacchio', 'Patate fritte'];
+  var DEF_POPULAR = ['Bufala all’uscita', 'Stracciatella all’uscita', 'Funghi freschi champignon', 'Salsiccia di Norcia', 'Prosciutto crudo a dadi', 'Nduja', 'Olive leccine', 'Rape stufate', 'Pomodori ciliegini', 'Acciughe di Cetara', 'Granella di pistacchio', 'Patate fritte'];
   var B = null;
   function pizzaSections() { return DATA.sections.filter(function (s) { return s.group === 'pizze' && s.visible; }); }
   function extrasSection() { return DATA.sections.filter(function (s) { return s.group === 'aggiunte' && s.visible; })[0]; }
