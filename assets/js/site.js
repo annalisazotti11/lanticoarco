@@ -350,89 +350,30 @@
     document.querySelectorAll('[data-n="ingredienti"]').forEach(function (el) { if (extras.length) el.textContent = extras.length; });
     anatomy(extras.length);
   }
-  /* La pizza da vicino: un punto si accende sul dettaglio, una linea si disegna fino alla lente, la lente lo ingrandisce.
-     Lo scorrimento guida: la scena resta ferma sullo schermo e a ogni tratto passa al dettaglio successivo.
-     Toccare un'icona porta lo scorrimento a quel dettaglio. */
+  /* La materia prima: foto integra e quattro selezioni esplicite, senza zoom o scorrimento guidato. */
   function anatomy(nIngr) {
     var shot = $('anShot'); if (!shot || shot.dataset.ready) return;
     shot.dataset.ready = '1';
-    var M = 2.4, STEP = .55; // mezza schermata abbondante di scorrimento per ogni dettaglio
     var D = [
       { x: .43, y: .84, n: 'Impasto', from: 'Murgia · Trapani', t: 'L’impasto', p: 'Le farine che utilizziamo provengono da un piccolo mulino a km 0 della Murgia barese. L’impasto base è preparato con farina biologica tipo 1, acqua microfiltrata, sale integrale dello Stagnone di Trapani (riserva naturale WWF), pochissimo lievito di birra e olio extravergine di oliva biologico della Murgia barese. Le nostre farine sono 100% naturali, non industriali e prive di additivi chimici, come enzimi o miglioratori.', a: 'Scegli tra nove impasti', href: '#impasti' },
       { x: .2, y: .5, n: 'Pomodoro', from: '100% italiano · Basilico fresco', t: 'Il pomodoro', p: 'Utilizziamo pomodoro 100% italiano, condito con basilico fresco. Su richiesta, è disponibile anche il pomodoro nickel free.' },
       { x: .44, y: .56, n: 'Mozzarelle e latticini', from: 'Km 0 · Siero-innesto', t: 'Mozzarelle e latticini a km 0', p: 'Utilizziamo latticini e mozzarelle a km 0, prodotti con siero-innesto, secondo la tradizione casearia della Murgia barese.' },
       { x: .6, y: .3, n: 'Ingredienti', from: 'Bio · Km 0 · Slow Food', t: 'Gli ingredienti', p: (nIngr ? nIngr + ' ingredienti' : 'Tanti ingredienti') + ' da aggiungere come preferisci. Selezioniamo prodotti biologici e specialità del territorio, privilegiando qualità e provenienza locale.', a: 'Crea la tua pizza', href: AA.ROOT + 'menu/#crea' }
     ];
-    var lens = $('anLens'), lensImg = lens.querySelector('img'), dot = $('anDot'), wire = $('anWire'), nameEl = $('anName'), det = $('anDet');
     var lis = [].slice.call(document.querySelectorAll('#anPicks li'));
-    var cur = -1, swapT = null, seqT = [], track = $('anTrack'), stick = $('anStick');
-    function later(fn, ms) { seqT.push(setTimeout(fn, ms)); }
-    function place(k) {
-      var W = shot.clientWidth, H = shot.clientHeight, ir = 4 / 3, dw = W, dh = H, ox = 0, oy = 0;
-      if (W / H > ir) { dh = W / ir; oy = (H - dh) / 2; } else { dw = H * ir; ox = (W - dw) / 2; }
-      var Dm = Math.round(Math.min(Math.min(W,H)-40, Math.max(104, Math.min(W, H) * .39))), r = Dm / 2, pad = 14;
-      var p = D[k], px = clamp(ox + p.x * dw, 18, W-18), py = clamp(oy + p.y * dh, 18, H-18);
-      // la lente va dove c'è spazio, lontana dal punto quanto basta perché la linea si veda
-      var best = null, L = r + Math.max(64, Math.min(W, H) * .2);
-      for (var i = 0; i < 16; i++) {
-        var an = i / 16 * Math.PI * 2, cx = px + Math.cos(an) * L, cy = py + Math.sin(an) * L;
-        var inside = cx - r >= pad && cx + r <= W - pad && cy - r - 10 >= pad && cy + r + 10 <= H - pad;
-        var score = (inside ? 1000 : 0) - Math.hypot(cx - W / 2, cy - H / 2) * .6 - (cy < py ? 0 : 20);
-        if (!best || score > best.s) best = { s: score, x: cx, y: cy };
-      }
-      var lx = clamp(best.x, r + pad, W - r - pad), ly = clamp(best.y, r + pad + 10, H - r - pad - 10);
-      lens.style.width = lens.style.height = Dm + 'px'; lens.style.left = (lx - r) + 'px'; lens.style.top = (ly - r) + 'px';
-      lensImg.style.width = dw * M + 'px'; lensImg.style.height = dh * M + 'px';
-      lensImg.style.transform = 'translate3d(' + (r - p.x * dw * M).toFixed(1) + 'px,' + (r - p.y * dh * M).toFixed(1) + 'px,0)';
-      dot.style.left = px + 'px'; dot.style.top = py + 'px';
-      var d = Math.hypot(lx - px, ly - py) || 1, ex = lx - (lx - px) / d * r, ey = ly - (ly - py) / d * r;
-      wire.setAttribute('d', 'M' + (px + (lx - px) / d * 9).toFixed(1) + ',' + (py + (ly - py) / d * 9).toFixed(1) + 'L' + ex.toFixed(1) + ',' + ey.toFixed(1));
-      nameEl.textContent = p.n; nameEl.style.left = lx + 'px'; nameEl.style.top = (py > ly ? ly - r - 14 : ly + r - 16) + 'px';
-    }
-    function frame(k) {
-      seqT.forEach(clearTimeout); seqT = [];
-      var on = shot.classList.contains('s1');
-      if (reduce) { place(k); shot.classList.add('s1', 's2', 's3'); return; }
-      shot.classList.remove('s3'); later(function () { shot.classList.remove('s2'); }, on ? 120 : 0);
-      later(function () {
-        shot.classList.remove('s1'); place(k);
-        later(function () { shot.classList.add('s1'); }, 30);
-        later(function () { shot.classList.add('s2'); }, 380);
-        later(function () { shot.classList.add('s3'); }, 480);
-      }, on ? 180 : 0);
-    }
-    function text(k) {
-      var p = D[k];
-      function put() {
-        $('anFrom').textContent = p.from; $('anT').textContent = p.t; $('anP').textContent = p.p;
-        var a = $('anA'); a.hidden = !p.a; if (p.a) { a.textContent = p.a; a.href = p.href; }
-        det.classList.remove('out');
-      }
-      if (reduce) { put(); return; }
-      det.classList.add('out'); clearTimeout(swapT); swapT = setTimeout(put, 150);
-    }
     function go(k) {
-      cur = k; frame(k); text(k);
+      var p = D[k];
+      if (!p) return;
+      $('anFrom').textContent = p.from; $('anT').textContent = p.t; $('anP').textContent = p.p;
+      var a = $('anA'); a.hidden = !p.a; if (p.a) { a.textContent = p.a; a.href = p.href; }
       lis.forEach(function (li, i) { li.classList.toggle('on', i === k); li.querySelector('button').setAttribute('aria-pressed', i === k); });
     }
-    var img = shot.querySelector('.an-cam img');
-    function ready(fn) { if (img.complete && img.naturalWidth) fn(); else img.addEventListener('load', fn, { once: true }); }
-    if (reduce) {
-      lis.forEach(function (li, i) { li.querySelector('button').addEventListener('click', function () { go(i); }); });
-      ready(function () { go(0); });
-      return;
-    }
-    lis.forEach(function (li, i) { li.querySelector('button').addEventListener('click', function () { go(i); }); });
-    ready(function () {
-      var large=matchMedia('(min-width: 960px) and (min-height: 700px)'), pending=false, last=-1;
-      function layout(){var active=large.matches && stick.offsetHeight <= innerHeight-($('nav')?.offsetHeight||102)-12;track.classList.toggle('an-scroll-active',active);if(active){var vh=innerHeight,top=($('nav')?.offsetHeight||102)+16;track.style.setProperty('--an-top',top+'px');track.style.setProperty('--an-travel',Math.round(vh*1.16)+'px');track.style.setProperty('--an-scene',stick.offsetHeight+'px')}else{track.style.removeProperty('--an-top');track.style.removeProperty('--an-travel');last=-1}request()}
-      function update(){pending=false;if(!track.classList.contains('an-scroll-active'))return;var r=track.getBoundingClientRect(),range=track.offsetHeight-stick.offsetHeight,top=($('nav')?.offsetHeight||102)+16;if(range<1)return;var p=clamp((top-r.top)/range,0,1),k=Math.min(D.length-1,Math.floor(p*D.length));if(k!==last){last=k;if(k!==cur)go(k)}}
-      function request(){if(!pending){pending=true;requestAnimationFrame(update)}}
-      go(0);layout();addEventListener('scroll',request,{passive:true});addEventListener('resize',layout);
+    lis.forEach(function (li, i) {
+      var button = li.querySelector('button');
+      button.setAttribute('aria-controls', 'anDet');
+      button.addEventListener('click', function () { go(i); });
     });
-    window.addEventListener('resize', function () { if (cur >= 0) place(cur); });
-    if ('ResizeObserver' in window) new ResizeObserver(function(){if(cur>=0)place(cur);}).observe(shot);
-
+    go(0);
   }
 
   /* ================= Dati vivi ================= */

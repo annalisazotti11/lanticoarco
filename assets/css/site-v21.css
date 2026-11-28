@@ -167,3 +167,38 @@
   #page.site-v12.unfold-ready :is([data-unfold],.proof,.pr-foot,.sf-cols,.timeline-copy),
   #page.site-v15 :is(.an-picks li,.gf-list li,.week li,.sf-cols>div,.proof li) { opacity:1!important; translate:none!important; }
 }
+
+/* La materia prima: a full menu photograph and a compact, independent control panel. */
+#page #anat .an-track { height:auto!important; }
+#page #anat .an-stick { position:relative; top:auto!important; }
+#page #anat .an-in { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto; gap:clamp(18px,3vw,38px); align-items:center; }
+#page #anat .an-shot { grid-column:auto; grid-row:auto; align-self:center; justify-self:center; width:100%; max-width:620px; min-height:0; max-height:none; height:auto; aspect-ratio:1; border-radius:16px 42px 16px 16px; overflow:hidden; background:#e9ded0; clip-path:none!important; }
+#page #anat .an-shot::after { display:none; }
+#page #anat .an-cam { scale:1; transform:none; }
+#page #anat .an-cam img { width:100%; height:100%; object-fit:contain; filter:none; }
+#page #anat .an-panel { min-width:0; display:flex; flex-direction:column; align-items:stretch; gap:clamp(15px,2vw,22px); }
+#page #anat .an-head-side { display:none; margin:0; }
+#page #anat .an-picks { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:0; margin:0; opacity:1!important; translate:none!important; }
+#page #anat .an-picks li { min-width:0; opacity:1!important; transform:none!important; translate:none!important; }
+#page #anat .an-picks button { width:100%; height:100%; min-height:85px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:9px; padding:6px 2px; border:1px solid transparent; text-align:center; }
+#page #anat .an-picks span { font-size:clamp(.65rem,2.6vw,.82rem); line-height:1.25; overflow-wrap:normal; text-wrap:balance; }
+#page #anat .an-ic { flex:none; width:clamp(40px,12vw,53px); height:clamp(40px,12vw,53px); }
+#page #anat .an-ic svg:not(.an-ring) { width:29px; height:29px; }
+#page #anat .an-picks li.on span { font-weight:700; }
+#page #anat .an-picks button:focus-visible { outline:2px solid #925b3e; outline-offset:3px; }
+#page #anat .an-det { padding:0; margin:0; min-height:0; }
+#page #anat .an-det .an-p { max-width:64ch; }
+#page #anat .an-det .an-a[hidden] { display:none; }
+#page #anat .an-cta { padding:0; margin:0; align-self:flex-start; }
+@media(min-width:960px) {
+  #page #anat .an-in { grid-template-columns:minmax(0,1.04fr) minmax(0,1fr); gap:clamp(28px,4vw,64px); align-items:center; }
+  #page #anat .an-head-side { display:block; }
+  #page #anat .an-picks { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  #page #anat .an-picks button { min-height:64px; flex-direction:row; justify-content:flex-start; gap:10px; padding:10px 12px; border-color:#dacbb9; border-radius:14px; background:#fffaf5; text-align:left; }
+  #page #anat .an-picks li.on button { border-color:#ac7855; background:#f4e7d6; }
+  #page #anat .an-picks button:hover { border-color:#ac7855; }
+  #page #anat .an-picks span { font-size:clamp(.82rem,1.1vw,.96rem); text-wrap:initial; }
+  #page #anat .an-ic { width:40px; height:40px; }
+  #page #anat .an-ic svg:not(.an-ring) { width:25px; height:25px; }
+  #page #anat .an-picks li.on .an-ic { box-shadow:none; }
+}
