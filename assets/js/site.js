@@ -377,11 +377,15 @@
     function update() {
       raf = 0;
       if (performance.now() < manualUntil || !steps.length) return;
-      var line = Math.min(innerHeight - 20, readingOffset() + 44), k = 0;
+      var line = Math.min(innerHeight - 20, readingOffset() + (innerWidth >= 960 ? Math.min(180,innerHeight*.2) : 44)), k = 0;
       steps.forEach(function(step,i){ if(step.getBoundingClientRect().top <= line) k=i; });
       select(k);
     }
     function request() { if (!raf) raf = requestAnimationFrame(update); }
+    function measure() {
+      $('anat').style.setProperty('--an-visual-h', (getComputedStyle(visual).position === 'sticky' ? visual.offsetHeight : 0) + 'px');
+      request();
+    }
     function jump(k) {
       if (!steps[k]) return;
       select(k); clearTimeout(timer); manualUntil = performance.now() + (reduce ? 0 : 900);
@@ -395,9 +399,10 @@
       button.addEventListener('click', function () { jump(i); });
     });
     dots.forEach(function(dot,i){dot.addEventListener('click',function(){jump(i);});});
-    select(0); request();
+    select(0); measure();
     window.addEventListener('scroll',request,{passive:true});
-    window.addEventListener('resize',request,{passive:true});
+    window.addEventListener('resize',measure,{passive:true});
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(visual);
   }
 
   /* ================= Dati vivi ================= */
