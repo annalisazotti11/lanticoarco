@@ -169,6 +169,7 @@
 }
 
 /* La materia prima: a full menu photograph and a compact, independent control panel. */
+#page #anat { scroll-margin-top:calc(var(--navh,94px) + 18px); }
 #page #anat .an-track { height:auto!important; }
 #page #anat .an-stick { position:relative; top:auto!important; }
 #page #anat .an-in { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto; gap:clamp(18px,3vw,38px); align-items:center; }
@@ -178,9 +179,9 @@
 #page #anat .an-cam img { width:100%; height:100%; object-fit:contain; filter:none; }
 #page #anat .an-panel { min-width:0; display:flex; flex-direction:column; align-items:stretch; gap:clamp(15px,2vw,22px); }
 #page #anat .an-head-side { display:none; margin:0; }
-#page #anat .an-picks { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:0; margin:0; opacity:1!important; translate:none!important; }
-#page #anat .an-picks li { min-width:0; opacity:1!important; transform:none!important; translate:none!important; }
-#page #anat .an-picks button { width:100%; height:100%; min-height:85px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:9px; padding:6px 2px; border:1px solid transparent; text-align:center; }
+#page #anat .an-picks { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); justify-items:stretch; align-items:stretch; gap:6px; padding:0; margin:0; opacity:1!important; translate:none!important; }
+#page #anat .an-picks li { width:100%; min-width:0; opacity:1!important; transform:none!important; translate:none!important; }
+#page #anat .an-picks button { box-sizing:border-box; width:100%; height:100%; min-height:85px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:9px; padding:6px 2px; border:1px solid transparent; text-align:center; }
 #page #anat .an-picks span { font-size:clamp(.65rem,2.6vw,.82rem); line-height:1.25; overflow-wrap:normal; text-wrap:balance; }
 #page #anat .an-ic { flex:none; width:clamp(40px,12vw,53px); height:clamp(40px,12vw,53px); }
 #page #anat .an-ic svg:not(.an-ring) { width:29px; height:29px; }
