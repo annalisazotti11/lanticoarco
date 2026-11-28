@@ -812,27 +812,39 @@
       }, 60);
     }
   }
+  var searchScrollFrame = 0;
+  function scrollToSearch(focus) {
+    var input = $('q'), bar = $('searchbar'), header = $('top');
+    if (!input || !bar) return;
+    function align() {
+      var y = header && header.contains(bar) ? 0 : window.scrollY + bar.getBoundingClientRect().top - (header ? header.getBoundingClientRect().height : 0) - 12;
+      window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'instant' });
+    }
+    align();
+    if (focus) input.focus({ preventScroll: true });
+    cancelAnimationFrame(searchScrollFrame);
+    searchScrollFrame = requestAnimationFrame(align);
+  }
   function bind() {
     var t;
-    $('q').addEventListener('input', function (e) { clearTimeout(t); t = setTimeout(function () { state.q = e.target.value.trim(); render(); }, 140); });
+    $('q').addEventListener('focus', function () { scrollToSearch(false); });
+    $('q').addEventListener('input', function (e) {
+      clearTimeout(t); scrollToSearch(false);
+      t = setTimeout(function () { state.q = e.target.value.trim(); render(); scrollToSearch(false); }, 140);
+    });
     if ($('menuIndex')) $('menuIndex').addEventListener('click', function () {
       clearTimeout(t); goIndex();
     });
     if ($('menuFind')) $('menuFind').addEventListener('click', function () {
-      window.scrollTo({top: 0, behavior: 'instant'});
-      $('q').focus({preventScroll: true});
+      scrollToSearch(true);
     });
     $('q').addEventListener('keydown', function (e) {
-      if (new URLSearchParams(location.search).has('totem') || e.key !== 'Enter') return;
+      if (e.key !== 'Enter') return;
       e.preventDefault(); clearTimeout(t); state.q = $('q').value.trim(); render();
-      if (state.q) {
-        $('q').blur();
-        var nav = $('gnav'), target = nav.hidden ? $('contenuto') : nav;
-        var offset = $('top').getBoundingClientRect().height;
-        window.scrollTo({top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset), behavior: reduceMotion() ? 'auto' : 'smooth'});
-      }
+      if (state.q && !new URLSearchParams(location.search).has('totem')) $('q').blur();
+      scrollToSearch(false);
     });
-    if ($('qClear')) $('qClear').addEventListener('click', function () { clearTimeout(t); $('q').value = ''; state.q = ''; render(); $('q').focus(); });
+    if ($('qClear')) $('qClear').addEventListener('click', function () { clearTimeout(t); $('q').value = ''; state.q = ''; render(); scrollToSearch(true); });
     if ($('menuExplore')) $('menuExplore').addEventListener('click', function (e) {
       if (e.target.closest('[data-ex-dough]') && doughSection()) openSheet($('sheet'), doughsHTML());
     });
