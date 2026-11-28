@@ -116,7 +116,7 @@
 
 
 /* V19.6 — preserve the original composition and use the existing animated fallback until playback starts. */
-.site-v19 #fuoco.hero-v8 .hero-loop{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:65% 54%;border:0;pointer-events:none;opacity:0;transition:opacity .3s}
-.site-v19 #fuoco.hero-v8 .hero-loop.is-playing{opacity:1}
-@media(max-width:900px){.site-v19 #fuoco.hero-v8 .hero-loop{object-position:53% 48%}}
-@media(prefers-reduced-motion:reduce){.site-v19 #fuoco.hero-v8 .hero-loop{display:none!important}}
+/* Native animated image: no autoplay policy, video decoder or WebGL required. */
+.site-v19 #fuoco.hero-v8 .hero-fire-motion{position:absolute;inset:0;display:block;pointer-events:none}
+.site-v19 #fuoco.hero-v8 .hero-fire-motion img{width:100%;height:100%;display:block;object-fit:cover;object-position:65% 54%;border:0}
+@media(max-width:900px){.site-v19 #fuoco.hero-v8 .hero-fire-motion img{object-position:53% 48%}}
