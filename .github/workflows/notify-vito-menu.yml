@@ -4,6 +4,11 @@ on:
     branches: [main]
     paths:
       - 'data/menu.json'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/notify-vito-menu.py'
+      - '.github/workflows/notify-vito-menu.yml'
   workflow_dispatch:
     inputs:
       test_commit:
@@ -30,7 +35,7 @@ jobs:
           VITO_MAIL_APP_PASSWORD: ${{ secrets.VITO_MAIL_APP_PASSWORD }}
         run: python3 scripts/notify-vito-menu.py --before "$BEFORE_SHA" --after "$AFTER_SHA"
       - name: Test senza invio email
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'push'
         env:
-          TEST_SHA: ${{ inputs.test_commit }}
+          TEST_SHA: ${{ inputs.test_commit || 'a56d0c7beb9e74cf01fc257cb316e31c6040a987' }}
         run: python3 scripts/notify-vito-menu.py --test-commit "$TEST_SHA"
