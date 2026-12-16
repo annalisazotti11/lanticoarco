@@ -1,0 +1,36 @@
+name: Notifica modifiche menù Vito
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/menu.json'
+  workflow_dispatch:
+    inputs:
+      test_commit:
+        description: 'SHA completo di una pubblicazione Vito da verificare (nessuna email)'
+        required: true
+        default: 'a56d0c7beb9e74cf01fc257cb316e31c6040a987'
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Confronta il menù e invia solo le modifiche di Vito
+        if: github.event_name == 'push'
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.event.after }}
+          VITO_MAIL_ACCOUNT: ${{ secrets.VITO_MAIL_ACCOUNT }}
+          VITO_MAIL_APP_PASSWORD: ${{ secrets.VITO_MAIL_APP_PASSWORD }}
+        run: python3 scripts/notify-vito-menu.py --before "$BEFORE_SHA" --after "$AFTER_SHA"
+      - name: Test senza invio email
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TEST_SHA: ${{ inputs.test_commit }}
+        run: python3 scripts/notify-vito-menu.py --test-commit "$TEST_SHA"
