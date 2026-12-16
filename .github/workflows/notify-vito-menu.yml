@@ -11,6 +11,10 @@ on:
       - '.github/workflows/notify-vito-menu.yml'
   workflow_dispatch:
     inputs:
+      test_email:
+        description: 'Invia una singola email di prova al proprio account Gmail'
+        type: boolean
+        default: false
       test_commit:
         description: 'SHA completo di una pubblicazione Vito da verificare (nessuna email)'
         required: true
@@ -39,3 +43,16 @@ jobs:
         env:
           TEST_SHA: ${{ inputs.test_commit || 'a56d0c7beb9e74cf01fc257cb316e31c6040a987' }}
         run: python3 scripts/notify-vito-menu.py --test-commit "$TEST_SHA"
+      - name: Test consegna email
+        if: github.event_name == 'workflow_dispatch' && inputs.test_email == true
+        env:
+          VITO_MAIL_ACCOUNT: ${{ secrets.VITO_MAIL_ACCOUNT }}
+          VITO_MAIL_APP_PASSWORD: ${{ secrets.VITO_MAIL_APP_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import os, runpy
+          module = runpy.run_path("scripts/notify-vito-menu.py")
+          test_id = "test-" + os.environ["GITHUB_RUN_ID"]
+          module["send"](test_id, "L'Antico Arco | Test notifiche GitHub",
+                         "Email di prova del nuovo monitoraggio delle modifiche di Vito. Nessuna modifica al menù. Nessun consumo della quota ChatGPT.")
+          PY
